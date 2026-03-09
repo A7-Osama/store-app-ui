@@ -1,0 +1,45 @@
+class ProductModel {
+  final dynamic id;
+  final String title;
+  final double price;
+  final String description;
+  final String image;
+  final RatingModel? rating;
+  final String category;
+
+  ProductModel({
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.description,
+    required this.image,
+    required this.rating,
+    required this.category,
+  });
+
+  factory ProductModel.fromJson(jsonData) {
+    return ProductModel(
+      id: jsonData['id'],
+      title: jsonData['title'],
+      price: double.tryParse(jsonData['price'].toString()) ?? 0.0,
+      description: jsonData['description'],
+      image: jsonData['image'],
+      rating: RatingModel.fromJson(jsonData['rating']),
+      category: jsonData['category'],
+    );
+  }
+}
+
+class RatingModel {
+  final double rate;
+  final int count;
+
+  RatingModel({required this.rate, required this.count});
+
+  factory RatingModel.fromJson(jsonData) {
+    return RatingModel(
+      rate: double.tryParse(jsonData['rate'].toString()) ?? 0.0,
+      count: int.tryParse(jsonData['count'].toString()) ?? 0,
+    );
+  }
+}
